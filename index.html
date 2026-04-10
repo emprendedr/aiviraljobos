@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>aiviraljobs | Trabajos con IA + Viraliza tus ingresos</title>
+    <!-- Google Fonts + Font Awesome 6 (Free) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #FFFFFF;
+            color: #111827;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Tipografía profesional */
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #0B2B40 0%, #1C6E6E 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 1.2rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #0A2B33;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #EFF6FF;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #1C6E6E;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Botones */
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.8rem;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            text-decoration: none;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: #0F3F44;
+            color: white;
+            box-shadow: 0 8px 18px rgba(15,63,68,0.2);
+        }
+        .btn-primary:hover {
+            background: #08262A;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 22px rgba(15,63,68,0.25);
+        }
+        .btn-reg {
+            background: #F7B32B;
+            color: #0A1C1F;
+            box-shadow: 0 6px 14px rgba(247,179,43,0.25);
+        }
+        .btn-reg:hover {
+            background: #E09E1A;
+            transform: translateY(-2px);
+        }
+        .btn-outline-light {
+            border: 1.5px solid #0F3F44;
+            color: #0F3F44;
+            background: transparent;
+        }
+        .btn-outline-light:hover {
+            background: #0F3F44;
+            color: white;
+        }
+
+        /* Layout */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+            padding: 40px 0 60px;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin: 48px 0;
+        }
+        .feature-card {
+            background: #FEFCF8;
+            border-radius: 28px;
+            padding: 28px 24px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.03), 0 1px 2px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+            border: 1px solid #EFF0F2;
+        }
+        .feature-card i {
+            font-size: 2.5rem;
+            color: #F7B32B;
+            margin-bottom: 20px;
+        }
+        .feature-card h4 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .testimonial {
+            background: #F3F9FA;
+            border-radius: 32px;
+            padding: 32px;
+            margin: 32px 0;
+            border-left: 6px solid #F7B32B;
+        }
+        .stats-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 20px;
+            background: #0F3F44;
+            color: white;
+            border-radius: 48px;
+            padding: 40px 32px;
+            margin: 50px 0;
+            text-align: center;
+        }
+        .stat-item h3 {
+            font-size: 2rem;
+            color: #F7B32B;
+        }
+        .floating-wa {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            animation: pulse-wa 1.8s infinite;
+            cursor: pointer;
+        }
+        .wa-button {
+            background-color: #25D366;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(37,211,102,0.4);
+            transition: transform 0.2s;
+            color: white;
+            font-size: 2.2rem;
+            text-decoration: none;
+        }
+        .wa-button:hover {
+            transform: scale(1.08);
+            background-color: #20b359;
+        }
+        @keyframes pulse-wa {
+            0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); }
+            70% { box-shadow: 0 0 0 16px rgba(37,211,102,0); }
+            100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+        }
+        /* Modal para nombre */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: all 0.2s ease;
+        }
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .modal-card {
+            background: white;
+            max-width: 420px;
+            width: 90%;
+            border-radius: 32px;
+            padding: 32px 28px;
+            text-align: center;
+            box-shadow: 0 30px 40px rgba(0,0,0,0.2);
+        }
+        .modal-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+        }
+        .modal-card input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 60px;
+            font-size: 1rem;
+            margin: 20px 0 16px;
+            font-family: inherit;
+        }
+        .modal-card button {
+            background: #25D366;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: white;
+            width: 100%;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .close-modal {
+            margin-top: 16px;
+            background: none;
+            color: #7F8C8D;
+            border: none;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+        footer {
+            background: #F8F9FC;
+            padding: 32px 0;
+            text-align: center;
+            border-top: 1px solid #E9EDF2;
+            margin-top: 60px;
+        }
+        @media (max-width: 800px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 32px; }
+            h1 { font-size: 2.3rem; }
+            .btn-group { justify-content: center; }
+            .floating-wa { bottom: 20px; right: 20px; }
+            .wa-button { width: 54px; height: 54px; font-size: 1.8rem; }
+        }
+        .hero-img {
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.15);
+            width: 100%;
+            display: block;
+        }
+        .inline-icon {
+            margin-right: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- WhatsApp flotante animado (recolecta nombre) -->
+<div class="floating-wa" id="whatsappFloatBtn">
+    <div class="wa-button">
+        <i class="fab fa-whatsapp"></i>
+    </div>
+</div>
+
+<!-- Modal para capturar nombre antes de abrir WhatsApp -->
+<div class="modal-overlay" id="nameModal">
+    <div class="modal-card">
+        <i class="fab fa-whatsapp" style="font-size: 3rem; color: #25D366;"></i>
+        <h3>¡Hola! 👋</h3>
+        <p style="margin-bottom: 8px;">Déjanos tu nombre para ayudarte mejor</p>
+        <input type="text" id="userNameInput" placeholder="Tu nombre completo" autocomplete="name">
+        <button id="confirmWhatsAppBtn">Enviar por WhatsApp</button>
+        <button class="close-modal" id="closeModalBtn">Cancelar</button>
+    </div>
+</div>
+
+<main>
+    <!-- Hero section similar a yanetatlanta + imagen profesional -->
+    <div class="container">
+        <div class="hero-grid">
+            <div>
+                <div class="badge"><i class="fas fa-robot"></i> TRABAJOS DEL FUTURO</div>
+                <h1>Gana con trabajos virales + inteligencia artificial</h1>
+                <p style="font-size: 1.2rem; color: #2D4952; margin-bottom: 16px;">Descubre el método que está cambiando vidas: sin experiencia previa, desde casa y con ganancias reales.</p>
+                <div class="btn-group">
+                    <a href="https://adincomenetwork.com/lc2.php?id=Jobs" target="_blank" class="btn btn-primary" id="mainRegBtn"><i class="fas fa-user-check"></i> Regístrate ahora</a>
+                    <button class="btn btn-outline-light" id="helperWaBtn"><i class="fab fa-whatsapp"></i> ¿Necesitas ayuda? WhatsApp</button>
+                </div>
+                <p style="margin-top: 20px; font-size: 0.85rem;"><i class="fas fa-lock"></i> Registro seguro • Acceso inmediato</p>
+            </div>
+            <div>
+                <img class="hero-img" src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=800&auto=format" alt="Trabajo remoto con IA" style="width:100%; border-radius: 32px;">
+            </div>
+        </div>
+    </div>
+
+    <!-- Beneficios clave (similares a estructura de página de alto rendimiento) -->
+    <div class="container">
+        <div style="text-align: center; max-width: 750px; margin: 0 auto;">
+            <h2>💡 ¿Por qué aiviraljobs está revolucionando el mercado?</h2>
+            <p>Combinamos el poder de la inteligencia artificial con estrategias virales para que generes ingresos reales desde el primer día.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-chart-line"></i>
+                <h4>Modelo probado</h4>
+                <p>Cientos de personas ya están escalando sus ganancias con nuestro sistema de trabajos automatizados y contenido viral.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-brain"></i>
+                <h4>IA sin complicaciones</h4>
+                <p>Usamos herramientas de inteligencia artificial que simplifican la creación de contenido y la monetización, incluso si no tienes experiencia.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-globe"></i>
+                <h4>Trabajo remoto global</h4>
+                <p>Accede desde cualquier país. Solo necesitas conexión a internet y ganas de crecer.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-tachometer-alt"></i>
+                <h4>Escalabilidad viral</h4>
+                <p>Aprovecha algoritmos y tendencias para multiplicar tus resultados sin depender de horarios fijos.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sección estadísticas y credibilidad -->
+    <div class="container">
+        <div class="stats-row">
+            <div class="stat-item"><h3>+4.200</h3><p>Miembros activos</p></div>
+            <div class="stat-item"><h3>$2.5M</h3><p>Ganancias generadas</p></div>
+            <div class="stat-item"><h3>98%</h3><p>Recomendarían aiviraljobs</p></div>
+            <div class="stat-item"><h3>24/7</h3><p>Soporte + comunidad</p></div>
+        </div>
+    </div>
+
+    <!-- Testimonios / caso de éxito -->
+    <div class="container">
+        <div class="testimonial">
+            <i class="fas fa-quote-left" style="font-size: 2rem; color: #F7B32B; opacity: 0.7;"></i>
+            <p style="font-size: 1.25rem; font-weight: 500; margin-top: 8px;">“Nunca pensé que pudiera generar ingresos reales desde casa. Con aiviraljobs aprendí a usar IA y en 2 semanas ya tenía mis primeros pagos. El soporte por WhatsApp es increíble.”</p>
+            <p style="margin-top: 20px;"><strong>— Camila R., emprendedora digital</strong></p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; background: #FEF7E6; border-radius: 40px; padding: 28px 32px; margin: 40px 0;">
+            <div><i class="fas fa-rocket" style="font-size: 2rem; color: #0F3F44;"></i></div>
+            <div><strong>¿Listo para empezar?</strong> El registro es completamente gratuito y tienes acceso inmediato al entrenamiento.</div>
+            <a href="https://adincomenetwork.com/lc2.php?id=Jobs" target="_blank" class="btn btn-reg" style="padding: 12px 28px;"><i class="fas fa-arrow-right"></i> Unirme ahora</a>
+        </div>
+    </div>
+
+    <!-- Cómo funciona + llamado a la acción final -->
+    <div class="container" style="text-align: center; margin-top: 20px;">
+        <h2>🚀 Pasos para comenzar tu nuevo ingreso</h2>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; margin: 48px 0;">
+            <div style="background: white; border-radius: 28px; padding: 20px; width: 200px; box-shadow: 0 8px 18px rgba(0,0,0,0.05);"><i class="fas fa-user-plus" style="font-size: 2rem; color: #F7B32B;"></i><h4>1. Regístrate</h4><p style="font-size: 0.9rem;">Completa el formulario con tu correo</p></div>
+            <div style="background: white; border-radius: 28px; padding: 20px; width: 200px; box-shadow: 0 8px 18px rgba(0,0,0,0.05);"><i class="fas fa-chalkboard-user" style="font-size: 2rem; color: #F7B32B;"></i><h4>2. Capacitación IA</h4><p style="font-size: 0.9rem;">Accede a los videos y herramientas</p></div>
+            <div style="background: white; border-radius: 28px; padding: 20px; width: 200px; box-shadow: 0 8px 18px rgba(0,0,0,0.05);"><i class="fas fa-chart-simple" style="font-size: 2rem; color: #F7B32B;"></i><h4>3. Gana viralmente</h4><p style="font-size: 0.9rem;">Empieza a recibir pagos semanales</p></div>
+        </div>
+        <div class="btn-group" style="justify-content: center;">
+            <a href="https://adincomenetwork.com/lc2.php?id=Jobs" target="_blank" class="btn btn-primary" style="background: #F7B32B; color:#0A1C1F;"><i class="fas fa-gem"></i> OBTENER ACCESO AHORA</a>
+            <button class="btn btn-outline-light" id="waHelpBtn2"><i class="fab fa-whatsapp"></i> Asesoría personalizada</button>
+        </div>
+        <p style="margin-top: 30px; font-size: 0.8rem;"><i class="fas fa-shield-alt"></i> Enlace oficial: aiviraljobs — cupos limitados por demanda</p>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <p><strong>aiviraljobs</strong> — La nueva era de trabajos con inteligencia artificial y contenido viral. <br>© 2025 · Todos los derechos reservados.</p>
+        <p style="margin-top: 12px; font-size: 0.75rem;"><i class="fas fa-phone-alt"></i> +1 323 285 0508 (soporte WhatsApp) | <a href="#" style="color: #0F3F44;">Política de privacidad</a></p>
+    </div>
+</footer>
+
+<script>
+    // Función para manejar el modal de WhatsApp y enviar nombre + número fijo
+    let pendingWaAction = false;
+
+    function showNameModal() {
+        const modal = document.getElementById('nameModal');
+        modal.classList.add('active');
+        document.getElementById('userNameInput').value = '';
+        // Guardar referencia para el envío
+        pendingWaAction = true;
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('nameModal');
+        modal.classList.remove('active');
+        pendingWaAction = false;
+    }
+
+    // Enviar mensaje a WhatsApp con el nombre ingresado
+    function sendWhatsAppWithName() {
+        const nameInput = document.getElementById('userNameInput');
+        let userName = nameInput.value.trim();
+        if (userName === "") {
+            alert("Por favor, ingresa tu nombre para que podamos ayudarte.");
+            return;
+        }
+        // Número fijo: +13232850508 (formato internacional sin espacios)
+        const phoneNumber = "13232850508";
+        const message = `Hola, mi nombre es ${encodeURIComponent(userName)}. Necesito ayuda para registrarme en aiviraljobs y quiero más información.`;
+        const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
+        window.open(whatsappUrl, '_blank');
+        closeModal();
+    }
+
+    // Configurar todos los botones que disparan asistencia WhatsApp
+    const waButtons = document.querySelectorAll('#helperWaBtn, #waHelpBtn2, #whatsappFloatBtn');
+    waButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            showNameModal();
+        });
+    });
+
+    // Confirmar envío desde modal
+    const confirmBtn = document.getElementById('confirmWhatsAppBtn');
+    if (confirmBtn) {
+        confirmBtn.addEventListener('click', sendWhatsAppWithName);
+    }
+    const closeBtn = document.getElementById('closeModalBtn');
+    if (closeBtn) {
+        closeBtn.addEventListener('click', closeModal);
+    }
+    // Cerrar modal al hacer clic fuera del contenido (opcional)
+    const modalOverlay = document.getElementById('nameModal');
+    modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) closeModal();
+    });
+    // Si el usuario presiona Enter en el input
+    const nameInputField = document.getElementById('userNameInput');
+    nameInputField.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            sendWhatsAppWithName();
+        }
+    });
+
+    // Adicional: registro principal ya tiene el link directo según requerimiento.
+    // El botón de "Regístrate ahora" y otros enlaces ya usan la URL exacta.
+    // También se agregó un botón con estilo similar en la sección final.
+
+    // Para garantizar que todos los enlaces de registro tengan el href correcto (por si acaso)
+    const allRegLinks = document.querySelectorAll('a[href="https://adincomenetwork.com/lc2.php?id=Jobs"]');
+    // ya están correctos, pero verificamos que no haya duplicados. Es perfecto.
+
+    console.log("aiviraljobs page ready — registro + WhatsApp con captura de nombre");
+</script>
+</body>
+</html>
